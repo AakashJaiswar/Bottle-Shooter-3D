@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://cy072ee0vgr8a"]
+
+[ext_resource type="PackedScene" uid="uid://dresas1tqmw1y" path="res://scenes/bottle_3_assets.tscn" id="1_cc8ob"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3ivtf"]
+radius = 0.0841497
+height = 0.682989
+
+[node name="bottle_3" type="RigidBody3D" groups=["bottle_group"]]
+gravity_scale = 0.0
+
+[node name="bottle 3 " parent="." instance=ExtResource("1_cc8ob")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00544551, 0.293432, 0)
+shape = SubResource("CapsuleShape3D_3ivtf")

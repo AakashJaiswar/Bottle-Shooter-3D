@@ -1,0 +1,144 @@
+[gd_scene load_steps=9 format=3 uid="uid://bo3wwsmxy1byp"]
+
+[ext_resource type="Script" path="res://Scripts/you_loss.gd" id="1_coiny"]
+[ext_resource type="Texture2D" uid="uid://ddl8tumdfw1cp" path="res://Assets/3d-dice-outdoors.jpg" id="2_ogbkn"]
+[ext_resource type="FontFile" uid="uid://65kdieffbgar" path="res://Assets/codicon.ttf" id="3_ltewr"]
+[ext_resource type="Texture2D" uid="uid://bvecahchjobo2" path="res://Assets/EXIT BTN.png" id="4_eq8pe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t6y45"]
+bg_color = Color(0.337017, 0.542765, 0.309016, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.8, 0.8, 0.294118, 1)
+border_blend = true
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="Animation" id="Animation_wmcog"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("win:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(48, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("win:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(120, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_yly6w"]
+resource_name = "up"
+loop_mode = 2
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("win:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(48, -0.25, 0, 0.25, 0, 48, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("win:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(23, -0.25, 0, 0.25, 0, 120, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_aniqk"]
+_data = {
+"RESET": SubResource("Animation_wmcog"),
+"up": SubResource("Animation_yly6w")
+}
+
+[node name="you_loss" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_coiny")
+
+[node name="main_bg" type="TextureRect" parent="."]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ogbkn")
+expand_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="win" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 48.0
+offset_top = 120.0
+offset_right = 427.0
+offset_bottom = 238.0
+grow_horizontal = 2
+scale = Vector2(1.195, 1.195)
+pivot_offset = Vector2(167, 57)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("3_ltewr")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_t6y45")
+text = "YOU LOSS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_aniqk")
+}
+
+[node name="Exit_btn" type="TextureButton" parent="."]
+modulate = Color(1, 1, 0, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -59.0
+offset_right = 46.0
+offset_bottom = 59.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("4_eq8pe")
+ignore_texture_size = true
+stretch_mode = 0
+
+[connection signal="pressed" from="Exit_btn" to="." method="_on_exit_btn_pressed"]

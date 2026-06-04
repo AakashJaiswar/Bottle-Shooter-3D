@@ -1,0 +1,402 @@
+[gd_scene load_steps=25 format=3 uid="uid://dst4p0h8hrtu4"]
+
+[ext_resource type="Script" path="res://Scripts/level_10.gd" id="1_6sqcy"]
+[ext_resource type="Texture2D" uid="uid://c2jm2ggcaso0k" path="res://Assets/aerial_grass_rock_diff_1k.jpg" id="1_pec75"]
+[ext_resource type="PackedScene" uid="uid://b4ofqu1llelwi" path="res://scenes/player2_0.tscn" id="2_n3cau"]
+[ext_resource type="Texture2D" uid="uid://cvw2k74abq2md" path="res://Assets/main_ui/bullet_shoot.png" id="4_c5e7q"]
+[ext_resource type="Texture2D" uid="uid://bvecahchjobo2" path="res://Assets/EXIT BTN.png" id="5_aclb7"]
+[ext_resource type="FontFile" uid="uid://65kdieffbgar" path="res://Assets/codicon.ttf" id="6_8y6gh"]
+[ext_resource type="PackedScene" uid="uid://bs8sw0hvf5bui" path="res://scenes/enemy.tscn" id="8_1ng1l"]
+
+[sub_resource type="Environment" id="Environment_pkq84"]
+background_mode = 1
+background_color = Color(0.34902, 0.768278, 0.393228, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0, 0.444835, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_67kxp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h56u2"]
+albedo_texture = ExtResource("1_pec75")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mktdp"]
+size = Vector3(1.98346, 0.0032196, 1.98169)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ntg4n"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_djuu8"]
+albedo_texture = ExtResource("1_pec75")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jl5yu"]
+size = Vector3(1.98346, 0.0032196, 1.98169)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vl6ed"]
+bg_color = Color(0.6, 0.85098, 0.6, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 4.0
+expand_margin_right = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7waxl"]
+bg_color = Color(0.364706, 0.243137, 0.309804, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o6n0v"]
+bg_color = Color(0.45124, 0.342247, 0.165744, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7yxmj"]
+bg_color = Color(0.364706, 0.243137, 0.309804, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ehb8u"]
+bg_color = Color(0.6, 0, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+
+[sub_resource type="Animation" id="Animation_v6epp"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_jb7r2"]
+resource_name = "WAVE_2"
+length = 2.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("wave_2_label:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(800, -0.25, 0, 0.25, 0, 125, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 2)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("wave_2_label:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(355.5, -0.25, 0, 0.25, 0, 355.5, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 2)
+}
+
+[sub_resource type="Animation" id="Animation_jr1n8"]
+resource_name = "wave_3"
+length = 2.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("wave_3_label:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(800, -0.25, 0, 0.25, 0, 125, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 2)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("wave_3_label:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(355.5, -0.25, 0, 0.25, 0, 355.5, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 2)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ximfd"]
+_data = {
+"RESET": SubResource("Animation_v6epp"),
+"WAVE_2": SubResource("Animation_jb7r2"),
+"wave_3": SubResource("Animation_jr1n8")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_57ah2"]
+size = Vector3(1.63409, 1, 1.38933)
+
+[node name="Level_10" type="Node3D" node_paths=PackedStringArray("player")]
+script = ExtResource("1_6sqcy")
+enemy_scene = ExtResource("8_1ng1l")
+player = NodePath("player 2_0")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_pkq84")
+
+[node name="floor" type="StaticBody3D" parent="."]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, -1.35064, 0, -0.333333)
+mesh = SubResource("PlaneMesh_67kxp")
+surface_material_override/0 = SubResource("StandardMaterial3D_h56u2")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -0.011261, 0.00583649, -0.0106201)
+shape = SubResource("BoxShape3D_mktdp")
+metadata/_edit_lock_ = true
+
+[node name="floor2" type="StaticBody3D" parent="."]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 17.937)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, -1.35064, 0, -0.333333)
+mesh = SubResource("PlaneMesh_ntg4n")
+surface_material_override/0 = SubResource("StandardMaterial3D_djuu8")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, -10.0489, 0, -0.333333)
+mesh = SubResource("PlaneMesh_ntg4n")
+surface_material_override/0 = SubResource("StandardMaterial3D_djuu8")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, -10.0489, 0, -6.28719)
+mesh = SubResource("PlaneMesh_ntg4n")
+surface_material_override/0 = SubResource("StandardMaterial3D_djuu8")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, -10.0489, 0, -12.1003)
+mesh = SubResource("PlaneMesh_ntg4n")
+surface_material_override/0 = SubResource("StandardMaterial3D_djuu8")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, -10.0489, 0, -17.7564)
+mesh = SubResource("PlaneMesh_ntg4n")
+surface_material_override/0 = SubResource("StandardMaterial3D_djuu8")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, 7.38647, 0, -0.333333)
+mesh = SubResource("PlaneMesh_ntg4n")
+surface_material_override/0 = SubResource("StandardMaterial3D_djuu8")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, 7.3387, 0, -5.85835)
+mesh = SubResource("PlaneMesh_ntg4n")
+surface_material_override/0 = SubResource("StandardMaterial3D_djuu8")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, 7.3387, 0, -11.8212)
+mesh = SubResource("PlaneMesh_ntg4n")
+surface_material_override/0 = SubResource("StandardMaterial3D_djuu8")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, -1.45437, 0, -12.3076)
+mesh = SubResource("PlaneMesh_ntg4n")
+surface_material_override/0 = SubResource("StandardMaterial3D_djuu8")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, -1.45437, 0, -17.75)
+mesh = SubResource("PlaneMesh_ntg4n")
+surface_material_override/0 = SubResource("StandardMaterial3D_djuu8")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, 7.18686, 0, -17.75)
+mesh = SubResource("PlaneMesh_ntg4n")
+surface_material_override/0 = SubResource("StandardMaterial3D_djuu8")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor2"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -0.011261, 0.00583649, -0.0106201)
+shape = SubResource("BoxShape3D_jl5yu")
+
+[node name="player 2_0" parent="." instance=ExtResource("2_n3cau")]
+
+[node name="fire_btn" type="TextureButton" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -148.0
+offset_right = 144.0
+offset_bottom = -20.0
+grow_vertical = 0
+texture_normal = ExtResource("4_c5e7q")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/_edit_lock_ = true
+
+[node name="Exit_btn" type="TextureButton" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -92.0
+offset_top = 40.0
+offset_right = -30.0
+offset_bottom = 102.0
+grow_horizontal = 0
+texture_normal = ExtResource("5_aclb7")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/_edit_lock_ = true
+
+[node name="bullet_level_margin" type="MarginContainer" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 20
+
+[node name="bullet_counter" type="Label" parent="bullet_level_margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.811765, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("6_8y6gh")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_vl6ed")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.0070685, 0.999975, 0, -0.999975, -0.0070685, -7.05565, 7.68013, 0)
+light_color = Color(0.439049, 0.439049, 0.439049, 1)
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.990227, 0.139467, 0, -0.139467, 0.990227, -7.05565, 7.68013, 16.6426)
+
+[node name="enemy_spawner_timer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[node name="health" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 100.0
+offset_right = 85.0
+offset_bottom = 123.0
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_7waxl")
+text = "Health : "
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="health_Bar" type="ProgressBar" parent="."]
+offset_left = 124.0
+offset_top = 100.0
+offset_right = 186.0
+offset_bottom = 135.0
+theme_override_colors/font_color = Color(0.000693898, 0.000693898, 0.000693898, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/background = SubResource("StyleBoxFlat_o6n0v")
+min_value = -1.0
+value = 100.0
+metadata/_edit_lock_ = true
+
+[node name="kill_counter" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 20.0
+offset_top = 30.0
+offset_right = 60.0
+offset_bottom = 72.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_7yxmj")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="wave_2_label" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 1280.0
+offset_top = 1155.5
+offset_right = 1510.0
+offset_bottom = 1244.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.47451, 0.666667, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_ehb8u")
+text = "WAVE - 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="wave_3_label" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 1280.0
+offset_top = 1155.5
+offset_right = 1510.0
+offset_bottom = 1244.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.47451, 0.666667, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_ehb8u")
+text = "WAVE - 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ximfd")
+}
+
+[node name="enemy_spawner_contener" type="Node3D" parent="."]
+
+[node name="enemy_spawner_timer_wave_2" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[node name="enemy_spawner_timer_wave_3" type="Timer" parent="."]
+autostart = true
+
+[node name="player_damage_area" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player_damage_area"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.065155, 0.604445, 0.111275)
+shape = SubResource("BoxShape3D_57ah2")
+
+[connection signal="gui_input" from="fire_btn" to="." method="_on_fire_btn_gui_input"]
+[connection signal="pressed" from="Exit_btn" to="." method="_on_exit_btn_pressed"]
+[connection signal="timeout" from="enemy_spawner_timer" to="." method="_on_enemy_spawner_timer_timeout"]
+[connection signal="timeout" from="enemy_spawner_timer_wave_2" to="." method="_on_enemy_spawner_timer_wave_2_timeout"]
+[connection signal="timeout" from="enemy_spawner_timer_wave_3" to="." method="_on_enemy_spawner_timer_wave_3_timeout"]
+[connection signal="body_entered" from="player_damage_area" to="." method="_on_player_damage_area_body_entered"]

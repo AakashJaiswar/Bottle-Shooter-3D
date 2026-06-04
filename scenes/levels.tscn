@@ -1,0 +1,390 @@
+[gd_scene load_steps=12 format=3 uid="uid://cdyxxh1eohl5e"]
+
+[ext_resource type="Script" path="res://Scripts/levels.gd" id="1_pn0hc"]
+[ext_resource type="Texture2D" uid="uid://bdyn5bdy6hsao" path="res://Assets/levels_btn_image/1.png" id="2_fykud"]
+[ext_resource type="Texture2D" uid="uid://ddl8tumdfw1cp" path="res://Assets/3d-dice-outdoors.jpg" id="2_r3jfl"]
+[ext_resource type="Texture2D" uid="uid://dodasvue2prgp" path="res://Assets/levels_btn_image/lock.png" id="4_37q58"]
+[ext_resource type="Texture2D" uid="uid://x6jfmq1joenb" path="res://Assets/HomeIcon_Setting.png" id="7_5lxc8"]
+[ext_resource type="Texture2D" uid="uid://davk4vtsopf58" path="res://Assets/IMG_20240517_155031.png" id="8_6ckq5"]
+[ext_resource type="Texture2D" uid="uid://bvecahchjobo2" path="res://Assets/EXIT BTN.png" id="13_c87ai"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h4kbm"]
+bg_color = Color(0.352941, 0.447059, 0.219608, 1)
+border_width_left = 22
+border_width_top = 20
+border_width_right = 20
+border_width_bottom = 20
+border_color = Color(0.615686, 0.2, 0, 1)
+border_blend = true
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cmxwf"]
+bg_color = Color(0.517184, 0.517184, 0.517184, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f6ebi"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8, 0.8, 0, 1)
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c7l3q"]
+bg_color = Color(0.724643, 0.724643, 0.724643, 1)
+
+[node name="Levels" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pn0hc")
+
+[node name="main_bg" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_r3jfl")
+expand_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="levels" type="MarginContainer" parent="."]
+layout_mode = 1
+offset_left = -2.0
+offset_top = 122.0
+offset_right = 476.0
+offset_bottom = 1022.0
+theme_override_constants/margin_left = 43
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 35
+
+[node name="level_container" type="GridContainer" parent="levels"]
+clip_contents = true
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 100
+columns = 3
+
+[node name="1" type="TextureButton" parent="levels/level_container"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture_normal = ExtResource("2_fykud")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="2" type="TextureButton" parent="levels/level_container" groups=["level_buttons"]]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture_normal = ExtResource("4_37q58")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="3" type="TextureButton" parent="levels/level_container" groups=["level_buttons"]]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture_normal = ExtResource("4_37q58")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="4" type="TextureButton" parent="levels/level_container" groups=["level_buttons"]]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture_normal = ExtResource("4_37q58")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="5" type="TextureButton" parent="levels/level_container" groups=["level_buttons"]]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture_normal = ExtResource("4_37q58")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="6" type="TextureButton" parent="levels/level_container" groups=["level_buttons"]]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture_normal = ExtResource("4_37q58")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="7" type="TextureButton" parent="levels/level_container" groups=["level_buttons"]]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture_normal = ExtResource("4_37q58")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="8" type="TextureButton" parent="levels/level_container" groups=["level_buttons"]]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture_normal = ExtResource("4_37q58")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="9" type="TextureButton" parent="levels/level_container" groups=["level_buttons"]]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture_normal = ExtResource("4_37q58")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="10" type="TextureButton" parent="levels/level_container" groups=["level_buttons"]]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture_normal = ExtResource("4_37q58")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="level_not_clear_warning" type="Label" parent="."]
+visible = false
+z_index = 1
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_top = -139.0
+offset_right = 226.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_h4kbm")
+text = "Note : - Clear Previous Level
+ to Play this Level !!! "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Exit_btn" type="TextureButton" parent="."]
+layout_mode = 1
+offset_left = 40.0
+offset_top = 60.0
+offset_right = 102.0
+offset_bottom = 122.0
+texture_normal = ExtResource("13_c87ai")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/_edit_lock_ = true
+
+[node name="level_name" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -94.0
+offset_right = 94.0
+offset_bottom = 119.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 40
+
+[node name="levels_label" type="Label" parent="level_name"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.615686, 0.92549, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_cmxwf")
+text = "Levels"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="setting_button" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -94.0
+offset_top = 60.0
+offset_right = -30.0
+offset_bottom = 125.0
+grow_horizontal = 0
+texture_normal = ExtResource("7_5lxc8")
+
+[node name="setting_menu_bg" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_6ckq5")
+expand_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="look_senstivity" type="ProgressBar" parent="setting_menu_bg"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -153.5
+offset_top = -20.5
+offset_right = 153.5
+offset_bottom = 20.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_styles/background = SubResource("StyleBoxFlat_f6ebi")
+theme_override_styles/fill = SubResource("StyleBoxFlat_c7l3q")
+max_value = 1.0
+
+[node name="Label" type="Label" parent="setting_menu_bg"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -187.0
+offset_top = 300.0
+offset_right = 192.0
+offset_bottom = 369.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 50
+text = "Look Sensitivity"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="minus_btn" type="TextureButton" parent="setting_menu_bg"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 47.885
+offset_top = -17.0
+offset_right = 83.885
+offset_bottom = 17.0
+grow_vertical = 2
+
+[node name="minus" type="Label" parent="setting_menu_bg/minus_btn"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -37.21
+offset_right = 8.0
+offset_bottom = 31.79
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "-"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="plus_btn" type="TextureButton" parent="setting_menu_bg"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -20.0
+offset_right = -40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="plus" type="Label" parent="setting_menu_bg/plus_btn"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.5
+offset_top = -34.5
+offset_right = 14.5
+offset_bottom = 34.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="cut_btn" type="TextureButton" parent="setting_menu_bg"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -46.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 44.0
+grow_horizontal = 0
+
+[node name="cut_button" type="Label" parent="setting_menu_bg/cut_btn"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -9.0
+offset_top = -20.0
+offset_right = 7.0
+offset_bottom = 49.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 50
+text = "x"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="levels/level_container/1" to="." method="_on_1__pressed"]
+[connection signal="pressed" from="levels/level_container/2" to="." method="_on_2_pressed"]
+[connection signal="pressed" from="levels/level_container/3" to="." method="_on_3_pressed"]
+[connection signal="pressed" from="levels/level_container/4" to="." method="_on_4_pressed"]
+[connection signal="pressed" from="levels/level_container/5" to="." method="_on_5_pressed"]
+[connection signal="pressed" from="levels/level_container/6" to="." method="_on_6_pressed"]
+[connection signal="pressed" from="levels/level_container/7" to="." method="_on_7_pressed"]
+[connection signal="pressed" from="levels/level_container/8" to="." method="_on_8_pressed"]
+[connection signal="pressed" from="levels/level_container/9" to="." method="_on_9_pressed"]
+[connection signal="pressed" from="levels/level_container/10" to="." method="_on_10_pressed"]
+[connection signal="pressed" from="Exit_btn" to="." method="_on_exit_btn_pressed"]
+[connection signal="pressed" from="setting_button" to="." method="_on_setting_button_pressed"]
+[connection signal="pressed" from="setting_menu_bg/minus_btn" to="." method="_on_minus_btn_pressed"]
+[connection signal="pressed" from="setting_menu_bg/plus_btn" to="." method="_on_plus_btn_pressed"]
+[connection signal="pressed" from="setting_menu_bg/cut_btn" to="." method="_on_cut_btn_pressed"]

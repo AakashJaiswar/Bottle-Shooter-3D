@@ -1,0 +1,235 @@
+[gd_scene load_steps=21 format=3 uid="uid://ctymsaisawclk"]
+
+[ext_resource type="Script" path="res://Scripts/level_5.gd" id="1_2gf0w"]
+[ext_resource type="Texture2D" uid="uid://c2jm2ggcaso0k" path="res://Assets/aerial_grass_rock_diff_1k.jpg" id="2_tgnmv"]
+[ext_resource type="Script" path="res://Scripts/GameManager_level5.gd" id="3_lsxd8"]
+[ext_resource type="Texture2D" uid="uid://c4a5ob3mulgn5" path="res://Assets/bg.png" id="3_vtdrj"]
+[ext_resource type="PackedScene" uid="uid://b4ofqu1llelwi" path="res://scenes/player2_0.tscn" id="4_xglq7"]
+[ext_resource type="FontFile" uid="uid://65kdieffbgar" path="res://Assets/codicon.ttf" id="5_bsctc"]
+[ext_resource type="PackedScene" uid="uid://dkglmni4wuc3i" path="res://scenes/bottle_2.tscn" id="5_dqivl"]
+[ext_resource type="Texture2D" uid="uid://cvw2k74abq2md" path="res://Assets/main_ui/bullet_shoot.png" id="6_tikda"]
+[ext_resource type="Texture2D" uid="uid://bvecahchjobo2" path="res://Assets/EXIT BTN.png" id="7_ikurw"]
+[ext_resource type="PackedScene" uid="uid://b4rbf4inyol11" path="res://scenes/wall.tscn" id="10_jh25k"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_b3uw2"]
+panorama = ExtResource("2_tgnmv")
+
+[sub_resource type="Sky" id="Sky_g67nv"]
+sky_material = SubResource("PanoramaSkyMaterial_b3uw2")
+
+[sub_resource type="Environment" id="Environment_pog6q"]
+background_mode = 2
+sky = SubResource("Sky_g67nv")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4ukgq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_beidj"]
+albedo_texture = ExtResource("3_vtdrj")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l4rkc"]
+size = Vector3(1.98346, 0.0032196, 1.98169)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fbps4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wyeem"]
+albedo_texture = ExtResource("2_tgnmv")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_52io3"]
+bg_color = Color(0.6, 0.85098, 0.6, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4cxil"]
+
+[node name="level_5" type="Node3D"]
+script = ExtResource("1_2gf0w")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_pog6q")
+
+[node name="floor" type="StaticBody3D" parent="."]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, -1.35064, 0.316038, -0.333333)
+mesh = SubResource("PlaneMesh_4ukgq")
+surface_material_override/0 = SubResource("StandardMaterial3D_beidj")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -0.011261, 0.00583649, -0.0106201)
+shape = SubResource("BoxShape3D_l4rkc")
+metadata/_edit_lock_ = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.0676381, 0.997705, -0.0032024, 0.0437986, 0.00023742, 0.99904, 0.996748, -0.0677134, -0.043682, 0.537328, 7.87888, 0.703674)
+light_energy = 1.2
+sky_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.506109, 0.86247, 0, -0.86247, -0.506109, 0.911574, 7.68013, 4.41437)
+metadata/_edit_lock_ = true
+
+[node name="bottle_container" type="Node3D" parent="."]
+
+[node name="moving_plate" type="MeshInstance3D" parent="bottle_container"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.60537, 0)
+mesh = SubResource("PlaneMesh_fbps4")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_wyeem")
+script = ExtResource("3_lsxd8")
+
+[node name="Bottle_2" parent="bottle_container/moving_plate" instance=ExtResource("5_dqivl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.813419, 0, 0)
+
+[node name="Bottle_3" parent="bottle_container/moving_plate" instance=ExtResource("5_dqivl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.752595, 0, 0)
+
+[node name="bullet_lebel" type="MarginContainer" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 20
+metadata/_edit_lock_ = true
+
+[node name="bullet_counter" type="Label" parent="bullet_lebel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.811765, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("5_bsctc")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_52io3")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="fire_btn" type="TextureButton" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -158.0
+offset_right = 154.0
+offset_bottom = -30.0
+grow_vertical = 0
+texture_normal = ExtResource("6_tikda")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Exit_btn" type="TextureButton" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -92.0
+offset_top = 30.0
+offset_right = -30.0
+offset_bottom = 92.0
+grow_horizontal = 0
+texture_normal = ExtResource("7_ikurw")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="wall_container" type="Node3D" parent="."]
+metadata/_edit_lock_ = true
+
+[node name="wall15" parent="wall_container" instance=ExtResource("10_jh25k")]
+transform = Transform3D(0.999986, 0, 0.0052884, 0, 1, 0, -0.0052884, 0, 0.999986, 3.05572, 0.0449152, 10.2558)
+metadata/_edit_lock_ = true
+
+[node name="wall16" parent="wall_container" instance=ExtResource("10_jh25k")]
+transform = Transform3D(0.999986, 0, 0.0052884, 0, 1, 0, -0.0052884, 0, 0.999986, 6.24874, 0.0449152, 10.2384)
+metadata/_edit_lock_ = true
+
+[node name="wall17" parent="wall_container" instance=ExtResource("10_jh25k")]
+transform = Transform3D(0.999986, 0, 0.0052884, 0, 1, 0, -0.0052884, 0, 0.999986, -1.91388, 0.0449152, 10.3025)
+metadata/_edit_lock_ = true
+
+[node name="wall18" parent="wall_container" instance=ExtResource("10_jh25k")]
+transform = Transform3D(0.999986, 0, 0.0052884, 0, 1, 0, -0.0052884, 0, 0.999986, -6.88055, 0.0449152, 10.3388)
+metadata/_edit_lock_ = true
+
+[node name="wall19" parent="wall_container" instance=ExtResource("10_jh25k")]
+transform = Transform3D(0.999986, 0, 0.0052884, 0, 1, 0, -0.0052884, 0, 0.999986, -11.8739, 0.0449152, 10.3388)
+metadata/_edit_lock_ = true
+
+[node name="wall20" parent="wall_container" instance=ExtResource("10_jh25k")]
+transform = Transform3D(0.999986, 0, 0.0052884, 0, 1, 0, -0.0052884, 0, 0.999986, -14.4956, 0.0449152, 10.3388)
+metadata/_edit_lock_ = true
+
+[node name="wall13" parent="wall_container" instance=ExtResource("10_jh25k")]
+transform = Transform3D(0.999986, 0, 0.0052884, 0, 1, 0, -0.0052884, 0, 0.999986, -14.2439, 0.0449152, -7.30801)
+metadata/_edit_lock_ = true
+
+[node name="wall" parent="wall_container" instance=ExtResource("10_jh25k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.61198, -0.0173206, -7.48925)
+metadata/_edit_lock_ = true
+
+[node name="wall2" parent="wall_container" instance=ExtResource("10_jh25k")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -14.3782, 0.0449152, -7.35629)
+metadata/_edit_lock_ = true
+
+[node name="wall3" parent="wall_container" instance=ExtResource("10_jh25k")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -14.3782, 0.0449152, -2.38661)
+metadata/_edit_lock_ = true
+
+[node name="wall4" parent="wall_container" instance=ExtResource("10_jh25k")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -14.3782, 0.0449152, 2.58012)
+metadata/_edit_lock_ = true
+
+[node name="wall5" parent="wall_container" instance=ExtResource("10_jh25k")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -14.3782, 0.0449152, 5.50614)
+metadata/_edit_lock_ = true
+
+[node name="wall6" parent="wall_container" instance=ExtResource("10_jh25k")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 11.3004, 0.0449152, -7.35629)
+metadata/_edit_lock_ = true
+
+[node name="wall7" parent="wall_container" instance=ExtResource("10_jh25k")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 11.3004, 0.0449152, -2.38661)
+metadata/_edit_lock_ = true
+
+[node name="wall8" parent="wall_container" instance=ExtResource("10_jh25k")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 11.3004, 0.0449152, 2.58012)
+metadata/_edit_lock_ = true
+
+[node name="wall9" parent="wall_container" instance=ExtResource("10_jh25k")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 11.3004, 0.0449152, 5.50614)
+metadata/_edit_lock_ = true
+
+[node name="wall10" parent="wall_container" instance=ExtResource("10_jh25k")]
+transform = Transform3D(0.999986, 0, 0.0052884, 0, 1, 0, -0.0052884, 0, 0.999986, -1.38163, 0.0449152, -7.43009)
+metadata/_edit_lock_ = true
+
+[node name="wall14" parent="wall_container" instance=ExtResource("10_jh25k")]
+transform = Transform3D(0.999986, 0, 0.0052884, 0, 1, 0, -0.0052884, 0, 0.999986, 1.8114, 0.0449152, -7.44752)
+metadata/_edit_lock_ = true
+
+[node name="wall11" parent="wall_container" instance=ExtResource("10_jh25k")]
+transform = Transform3D(0.999986, 0, 0.0052884, 0, 1, 0, -0.0052884, 0, 0.999986, -6.35123, 0.0449152, -7.38339)
+metadata/_edit_lock_ = true
+
+[node name="wall12" parent="wall_container" instance=ExtResource("10_jh25k")]
+transform = Transform3D(0.999986, 0, 0.0052884, 0, 1, 0, -0.0052884, 0, 0.999986, -11.3179, 0.0449152, -7.34714)
+metadata/_edit_lock_ = true
+
+[node name="player 2_0" parent="." instance=ExtResource("4_xglq7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.946053, -8.06791)
+
+[node name="plate_base" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.649035, 0, 0, 0, 0.392236, 0, 0, 0, 0.58717, 0, 1.21698, -0.0552034)
+mesh = SubResource("CapsuleMesh_4cxil")
+surface_material_override/0 = SubResource("StandardMaterial3D_wyeem")
+
+[connection signal="gui_input" from="fire_btn" to="." method="_on_fire_btn_gui_input"]
+[connection signal="pressed" from="Exit_btn" to="." method="_on_exit_btn_pressed"]

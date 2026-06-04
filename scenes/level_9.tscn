@@ -1,0 +1,417 @@
+[gd_scene load_steps=27 format=3 uid="uid://cl6djgu6uejov"]
+
+[ext_resource type="Script" path="res://Scripts/level_9.gd" id="1_cspbm"]
+[ext_resource type="Texture2D" uid="uid://c2jm2ggcaso0k" path="res://Assets/aerial_grass_rock_diff_1k.jpg" id="1_mnrv7"]
+[ext_resource type="PackedScene" uid="uid://b4ofqu1llelwi" path="res://scenes/player2_0.tscn" id="2_pt66h"]
+[ext_resource type="PackedScene" uid="uid://crcg8ay0eq7yq" path="res://scenes/bottle_level_1.tscn" id="4_caynd"]
+[ext_resource type="Script" path="res://Scripts/GameManager_level9.gd" id="4_ympne"]
+[ext_resource type="PackedScene" uid="uid://dkglmni4wuc3i" path="res://scenes/bottle_2.tscn" id="5_uft4v"]
+[ext_resource type="PackedScene" uid="uid://cy072ee0vgr8a" path="res://scenes/bottle_3.tscn" id="6_1tusx"]
+[ext_resource type="Texture2D" uid="uid://cvw2k74abq2md" path="res://Assets/main_ui/bullet_shoot.png" id="8_fifgp"]
+[ext_resource type="Texture2D" uid="uid://bvecahchjobo2" path="res://Assets/EXIT BTN.png" id="9_u6055"]
+[ext_resource type="FontFile" uid="uid://65kdieffbgar" path="res://Assets/codicon.ttf" id="10_7gwl2"]
+[ext_resource type="Texture2D" uid="uid://bwmcfrdyd71r5" path="res://Assets/black.png" id="11_u1y01"]
+
+[sub_resource type="Animation" id="Animation_00jur"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("starting_label:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(52, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("starting_label:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(343.5, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_a6dc0"]
+resource_name = "warnig_message"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("starting_label:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(775, -0.25, 0, 0.25, 0, 52, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("starting_label:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(328, -0.25, 0, 0.25, 0, 343.5, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ve6hl"]
+_data = {
+"RESET": SubResource("Animation_00jur"),
+"warnig_message": SubResource("Animation_a6dc0")
+}
+
+[sub_resource type="Environment" id="Environment_fhr5s"]
+background_mode = 1
+background_color = Color(0.219409, 0.605607, 0.58944, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0, 0.444835, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_oh770"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4vmql"]
+albedo_texture = ExtResource("1_mnrv7")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ww0ig"]
+size = Vector3(1.98346, 0.0032196, 1.98169)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5wx8l"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cyywd"]
+albedo_texture = ExtResource("1_mnrv7")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p11bw"]
+size = Vector3(1.98346, 0.0032196, 1.98169)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_84jqc"]
+bg_color = Color(0.6, 0.85098, 0.6, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 4.0
+expand_margin_right = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3p8ws"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="Animation" id="Animation_in6pd"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate:r")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:modulate:g")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect:modulate:b")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ColorRect:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_2ymlj"]
+resource_name = "fade_out"
+length = 5.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate:r")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:modulate:g")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 5)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect:modulate:b")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 5)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ColorRect:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 5)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yhrd0"]
+_data = {
+"RESET": SubResource("Animation_in6pd"),
+"fade_out": SubResource("Animation_2ymlj")
+}
+
+[node name="Level_9" type="Node3D"]
+script = ExtResource("1_cspbm")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ve6hl")
+}
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_fhr5s")
+
+[node name="floor" type="StaticBody3D" parent="."]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, -1.35064, 0, -0.333333)
+mesh = SubResource("PlaneMesh_oh770")
+surface_material_override/0 = SubResource("StandardMaterial3D_4vmql")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -0.011261, 0.00583649, -0.0106201)
+shape = SubResource("BoxShape3D_ww0ig")
+metadata/_edit_lock_ = true
+
+[node name="floor2" type="StaticBody3D" parent="."]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 17.937)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, -1.35064, 0, -0.333333)
+mesh = SubResource("PlaneMesh_5wx8l")
+surface_material_override/0 = SubResource("StandardMaterial3D_cyywd")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, -10.0489, 0, -0.333333)
+mesh = SubResource("PlaneMesh_5wx8l")
+surface_material_override/0 = SubResource("StandardMaterial3D_cyywd")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, -10.0489, 0, -6.28719)
+mesh = SubResource("PlaneMesh_5wx8l")
+surface_material_override/0 = SubResource("StandardMaterial3D_cyywd")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, -10.0489, 0, -12.1003)
+mesh = SubResource("PlaneMesh_5wx8l")
+surface_material_override/0 = SubResource("StandardMaterial3D_cyywd")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, -10.0489, 0, -17.7564)
+mesh = SubResource("PlaneMesh_5wx8l")
+surface_material_override/0 = SubResource("StandardMaterial3D_cyywd")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, 7.38647, 0, -0.333333)
+mesh = SubResource("PlaneMesh_5wx8l")
+surface_material_override/0 = SubResource("StandardMaterial3D_cyywd")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, 7.3387, 0, -5.85835)
+mesh = SubResource("PlaneMesh_5wx8l")
+surface_material_override/0 = SubResource("StandardMaterial3D_cyywd")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, 7.3387, 0, -11.8212)
+mesh = SubResource("PlaneMesh_5wx8l")
+surface_material_override/0 = SubResource("StandardMaterial3D_cyywd")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, -1.45437, 0, -12.3076)
+mesh = SubResource("PlaneMesh_5wx8l")
+surface_material_override/0 = SubResource("StandardMaterial3D_cyywd")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, -1.45437, 0, -17.75)
+mesh = SubResource("PlaneMesh_5wx8l")
+surface_material_override/0 = SubResource("StandardMaterial3D_cyywd")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="floor2"]
+transform = Transform3D(4.39468, 0, 0, 0, 3, 0, 0, 0, 3, 7.18686, 0, -17.75)
+mesh = SubResource("PlaneMesh_5wx8l")
+surface_material_override/0 = SubResource("StandardMaterial3D_cyywd")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor2"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -0.011261, 0.00583649, -0.0106201)
+shape = SubResource("BoxShape3D_p11bw")
+
+[node name="player 2_0" parent="." instance=ExtResource("2_pt66h")]
+
+[node name="bottle_container" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.50796, 0)
+script = ExtResource("4_ympne")
+
+[node name="bottle_level_1" parent="bottle_container" instance=ExtResource("4_caynd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.14257, 4.14916, 10.2609)
+
+[node name="Bottle_2" parent="bottle_container" instance=ExtResource("5_uft4v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.13442, 3.96086, 10.2702)
+
+[node name="bottle_3" parent="bottle_container" instance=ExtResource("6_1tusx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.385846, 4.26268, 10.6967)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.0070685, 0.999975, 0, -0.999975, -0.0070685, -7.05565, 7.68013, 0)
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.0070685, 0.999975, 0, -0.999975, -0.0070685, -7.05565, 7.68013, 16.6426)
+
+[node name="fire_btn" type="TextureButton" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -148.0
+offset_right = 144.0
+offset_bottom = -20.0
+grow_vertical = 0
+texture_normal = ExtResource("8_fifgp")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/_edit_lock_ = true
+
+[node name="Exit_btn" type="TextureButton" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -92.0
+offset_top = 40.0
+offset_right = -30.0
+offset_bottom = 102.0
+grow_horizontal = 0
+texture_normal = ExtResource("9_u6055")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/_edit_lock_ = true
+
+[node name="bullet_level_margin" type="MarginContainer" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 20
+metadata/_edit_lock_ = true
+
+[node name="bullet_counter" type="Label" parent="bullet_level_margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.811765, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("10_7gwl2")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_84jqc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("11_u1y01")
+expand_mode = 1
+
+[node name="starting_label" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 52.0
+offset_top = 343.5
+offset_right = 428.0
+offset_bottom = 456.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_3p8ws")
+text = "There is only 3.86 % 
+chance to win ..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_yhrd0")
+}
+
+[connection signal="gui_input" from="fire_btn" to="." method="_on_fire_btn_gui_input"]
+[connection signal="pressed" from="Exit_btn" to="." method="_on_exit_btn_pressed"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

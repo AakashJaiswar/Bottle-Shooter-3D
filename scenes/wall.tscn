@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://b4rbf4inyol11"]
+
+[ext_resource type="PackedScene" uid="uid://bn2hrw3iqmiv2" path="res://Assets/fence.glb" id="1_enl7m"]
+
+[sub_resource type="BoxOccluder3D" id="BoxOccluder3D_fmsuf"]
+size = Vector3(5.0316, 2.97542, 0.595653)
+
+[node name="wall" type="Node3D"]
+
+[node name="fence2" parent="." instance=ExtResource("1_enl7m")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45142, -2.5004)
+occluder = SubResource("BoxOccluder3D_fmsuf")

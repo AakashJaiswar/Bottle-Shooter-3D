@@ -1,0 +1,351 @@
+[gd_scene load_steps=23 format=3 uid="uid://d3qpo1jixy36r"]
+
+[ext_resource type="Script" path="res://Scripts/level_7.gd" id="1_8lqbv"]
+[ext_resource type="Texture2D" uid="uid://ddl8tumdfw1cp" path="res://Assets/3d-dice-outdoors.jpg" id="1_mkubn"]
+[ext_resource type="Texture2D" uid="uid://c2jm2ggcaso0k" path="res://Assets/aerial_grass_rock_diff_1k.jpg" id="2_0ibn8"]
+[ext_resource type="PackedScene" uid="uid://b4rbf4inyol11" path="res://scenes/wall.tscn" id="3_jpox2"]
+[ext_resource type="PackedScene" uid="uid://b4ofqu1llelwi" path="res://scenes/player2_0.tscn" id="4_rnr2k"]
+[ext_resource type="Texture2D" uid="uid://cvw2k74abq2md" path="res://Assets/main_ui/bullet_shoot.png" id="5_66ot4"]
+[ext_resource type="Texture2D" uid="uid://bvecahchjobo2" path="res://Assets/EXIT BTN.png" id="6_asuwb"]
+[ext_resource type="FontFile" uid="uid://65kdieffbgar" path="res://Assets/codicon.ttf" id="7_5vbnl"]
+[ext_resource type="Script" path="res://Scripts/GameManager_level7.gd" id="8_7kcxx"]
+[ext_resource type="PackedScene" uid="uid://crcg8ay0eq7yq" path="res://scenes/bottle_level_1.tscn" id="9_x74h6"]
+[ext_resource type="PackedScene" uid="uid://dkglmni4wuc3i" path="res://scenes/bottle_2.tscn" id="10_6nknr"]
+[ext_resource type="PackedScene" uid="uid://cy072ee0vgr8a" path="res://scenes/bottle_3.tscn" id="11_rv1t3"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_llj5j"]
+panorama = ExtResource("1_mkubn")
+
+[sub_resource type="Sky" id="Sky_6pco8"]
+sky_material = SubResource("PanoramaSkyMaterial_llj5j")
+
+[sub_resource type="Environment" id="Environment_n0ccl"]
+background_mode = 1
+background_color = Color(0.010496, 0.218199, 0.0759139, 1)
+sky = SubResource("Sky_6pco8")
+ambient_light_source = 2
+ambient_light_color = Color(0, 0.444835, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_m6122"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_twg6o"]
+albedo_texture = ExtResource("2_0ibn8")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p8yw2"]
+bg_color = Color(0.6, 0.85098, 0.6, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 4.0
+expand_margin_right = 3.0
+
+[sub_resource type="Animation" id="Animation_ak5fo"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WorldEnvironment:environment:background_color:r")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.010496, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WorldEnvironment:environment:background_color:g")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.218199, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("WorldEnvironment:environment:background_color:b")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.0759139, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WorldEnvironment:environment:background_color:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_67kl1"]
+resource_name = "changing_enviroment"
+length = 6.0
+loop_mode = 2
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WorldEnvironment:environment:background_color:r")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 6)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WorldEnvironment:environment:background_color:g")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0.647293, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 6)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("WorldEnvironment:environment:background_color:b")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0.644637, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 6)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WorldEnvironment:environment:background_color:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 6)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lbsqy"]
+_data = {
+"RESET": SubResource("Animation_ak5fo"),
+"changing_enviroment": SubResource("Animation_67kl1")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_5itjf"]
+font_size = 40
+outline_size = 11
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Level_7" type="Node3D"]
+script = ExtResource("1_8lqbv")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_n0ccl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(13.184, 0, 0, 0, 9, 0, 0, 0, 9, -4.052, 0, -1.029)
+mesh = SubResource("PlaneMesh_m6122")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_twg6o")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(13.184, 0, 0, 0, 9, 0, 0, 0, 9, -4.052, 0, 16.937)
+mesh = SubResource("PlaneMesh_m6122")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_twg6o")
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.0070685, 0.999975, 0, -0.999975, -0.0070685, -7.05565, 7.68013, 0)
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.0070685, 0.999975, 0, -0.999975, -0.0070685, -7.05565, 7.68013, 16.6426)
+
+[node name="player 2_0" parent="." instance=ExtResource("4_rnr2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.024, 0, 0)
+
+[node name="fire_btn" type="TextureButton" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -148.0
+offset_right = 144.0
+offset_bottom = -20.0
+grow_vertical = 0
+texture_normal = ExtResource("5_66ot4")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/_edit_lock_ = true
+
+[node name="Exit_btn" type="TextureButton" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -92.0
+offset_top = 40.0
+offset_right = -30.0
+offset_bottom = 102.0
+grow_horizontal = 0
+texture_normal = ExtResource("6_asuwb")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/_edit_lock_ = true
+
+[node name="bullet_level_margin" type="MarginContainer" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 20
+metadata/_edit_lock_ = true
+
+[node name="bullet_counter" type="Label" parent="bullet_level_margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.811765, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("7_5vbnl")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_p8yw2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bottle_container" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.50796, 0)
+script = ExtResource("8_7kcxx")
+
+[node name="bottle_level_1" parent="bottle_container" instance=ExtResource("9_x74h6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.46472, 11.6589, 32.6829)
+
+[node name="Bottle_2" parent="bottle_container" instance=ExtResource("10_6nknr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.128, 9.67093, 32.5907)
+collision_layer = 3
+collision_mask = 3
+
+[node name="bottle_3" parent="bottle_container" instance=ExtResource("11_rv1t3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5993, 10.0781, 30.9642)
+collision_layer = 3
+collision_mask = 3
+
+[node name="wall_container" type="Node" parent="."]
+
+[node name="wall" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 5.43469, 0, 1.27391)
+
+[node name="wall3" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 5.43469, 0, -3.6244)
+
+[node name="wall4" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 5.43469, 0, -6.29601)
+
+[node name="wall2" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 5.43469, 0, 6.2821)
+
+[node name="wall38" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-0.999996, 0, -0.00287979, 0, 1, 0, 0.00287979, 0, -0.999996, -14.8621, 0, -11.0514)
+
+[node name="wall39" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-0.999996, 0, -0.00287979, 0, 1, 0, 0.00287979, 0, -0.999996, -9.96379, 0, -11.0215)
+
+[node name="wall40" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-0.999996, 0, -0.00287979, 0, 1, 0, 0.00287979, 0, -0.999996, -4.98729, 0, -11.1042)
+
+[node name="wall42" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-0.999996, 0, -0.00287979, 0, 1, 0, 0.00287979, 0, -0.999996, 4.94979, 0, -11.1914)
+
+[node name="wall45" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-0.999996, 0, -0.00287979, 0, 1, 0, 0.00287979, 0, -0.999996, -0.0583763, 0, -11.1812)
+
+[node name="wall50" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-0.999996, 0, -0.00287979, 0, 1, 0, 0.00287979, 0, -0.999996, 0.394232, 0, 23.1943)
+
+[node name="wall51" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-0.999996, 0, -0.00287979, 0, 1, 0, 0.00287979, 0, -0.999996, 5.29251, 0, 23.1802)
+
+[node name="wall53" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-0.999996, 0, -0.00287979, 0, 1, 0, 0.00287979, 0, -0.999996, -4.61394, 0, 23.2087)
+
+[node name="wall55" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-0.999996, 0, -0.00287979, 0, 1, 0, 0.00287979, 0, -0.999996, -14.5803, 0, 23.1802)
+
+[node name="wall56" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-0.999996, 0, -0.00287979, 0, 1, 0, 0.00287979, 0, -0.999996, -9.62624, 0, 23.1659)
+
+[node name="wall5" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 5.43469, 0, 10.8984)
+
+[node name="wall26" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 5.43469, 0, 13.6387)
+
+[node name="wall27" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 5.43469, 0, 18.6469)
+
+[node name="wall28" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 5.43469, 0, 23.2632)
+
+[node name="wall6" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -19.5518, -0.168711, -5.97955)
+
+[node name="wall9" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -19.554, -0.168711, -1.05555)
+
+[node name="wall29" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -19.6029, -0.168711, 13.8303)
+
+[node name="wall30" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -19.6029, -0.168711, 8.932)
+
+[node name="wall31" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -19.6029, -0.168711, 3.9631)
+
+[node name="wall32" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -19.6029, -0.168711, 18.8385)
+
+[node name="wall33" parent="wall_container" instance=ExtResource("3_jpox2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -19.6029, -0.168711, 23.4548)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_lbsqy")
+}
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+
+[node name="level_info" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -229.5
+offset_top = 150.0
+offset_right = 229.5
+offset_bottom = 205.0
+grow_horizontal = 2
+text = "accuracy was the key ...."
+label_settings = SubResource("LabelSettings_5itjf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="gui_input" from="fire_btn" to="." method="_on_fire_btn_gui_input"]
+[connection signal="pressed" from="Exit_btn" to="." method="_on_exit_btn_pressed"]

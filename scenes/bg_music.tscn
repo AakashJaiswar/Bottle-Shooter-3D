@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://dp4dcdn14j2cp"]
+
+[ext_resource type="AudioStream" uid="uid://buwbrhh7kplst" path="res://Assets/game-music-loop-2-144037.mp3" id="1_ff3ub"]
+[ext_resource type="Script" path="res://Scripts/bg_music.gd" id="2_punau"]
+
+[node name="bg_music" type="AudioStreamPlayer"]
+stream = ExtResource("1_ff3ub")
+script = ExtResource("2_punau")

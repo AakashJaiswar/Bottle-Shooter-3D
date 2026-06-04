@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://caw5xeu4ee27s"]
+
+[ext_resource type="PackedScene" uid="uid://bg0gdgsa570lw" path="res://Assets/bottle 2.glb" id="1_mwnox"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_la5uw"]
+albedo_color = Color(0, 1, 0, 1)
+
+[node name="bottle 2" instance=ExtResource("1_mwnox")]
+
+[node name="Cube" parent="." index="1"]
+material_override = SubResource("StandardMaterial3D_la5uw")

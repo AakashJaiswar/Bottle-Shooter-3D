@@ -1,0 +1,63 @@
+[gd_scene load_steps=3 format=3 uid="uid://je6jukkhqiea"]
+
+[ext_resource type="Script" path="res://Scripts/UI.gd" id="1_7w0nh"]
+[ext_resource type="PackedScene" uid="uid://bib4swhpsrv1d" path="res://scenes/lone_pivot_aim.tscn" id="2_41d15"]
+
+[node name="UI" type="Control"]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 10.0
+offset_top = 360.0
+offset_right = 10.0
+offset_bottom = 360.0
+grow_horizontal = 2
+script = ExtResource("1_7w0nh")
+
+[node name="crosshair" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="center" type="Node2D" parent="crosshair"]
+
+[node name="boder" type="Line2D" parent="crosshair/center"]
+points = PackedVector2Array(-0.1, 0, 0.1, 0)
+width = 6.0
+default_color = Color(0, 0, 0, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="dot" type="Line2D" parent="crosshair/center"]
+position = Vector2(-2.3365e-05, -1.52588e-05)
+scale = Vector2(0.549504, 0.499998)
+points = PackedVector2Array(-0.1, 0, 0.1, 0)
+default_color = Color(0, 0, 0, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="reticle" type="Node2D" parent="crosshair"]
+
+[node name="lines" type="Node2D" parent="crosshair/reticle"]
+
+[node name="lone_pivot" parent="crosshair/reticle/lines" instance=ExtResource("2_41d15")]
+
+[node name="lone_pivot2" parent="crosshair/reticle/lines" instance=ExtResource("2_41d15")]
+rotation = 1.5708
+
+[node name="lone_pivot3" parent="crosshair/reticle/lines" instance=ExtResource("2_41d15")]
+rotation = 3.14159
+
+[node name="lone_pivot4" parent="crosshair/reticle/lines" instance=ExtResource("2_41d15")]
+rotation = 4.71239
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
